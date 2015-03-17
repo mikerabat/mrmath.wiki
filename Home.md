@@ -33,8 +33,8 @@ To be more flexible in the calculations and to exihibit the advantages of proper
 
 The matrix class provides an interface for base matrix manipulation and matrix memory management. It is basically a wrapper around the standard procedural functions and cares about the nasty details regarding memory management, data access and data initialization.
 
-  * [Construction of objects and assigning data - memory management](MatrixConstructors.md)
-  * [Loading and storing data from and to a stream/file](Persistence.md)
-  * [Simple matrix manipulation function](SimpleMatrixFct.md)
-  * [Linear algebra](LinAlg.md)
+  * [Construction of objects and assigning data - memory management](MatrixConstructors)
+  * [Loading and storing data from and to a stream/file](Persistence)
+  * [Simple matrix manipulation function](SimpleMatrixFct)
+  * [Linear algebra](LinAlg)
   * Eigenvalue calculation
