@@ -38,3 +38,15 @@ The matrix class provides an interface for base matrix manipulation and matrix m
   * [Simple matrix manipulation function](SimpleMatrixFct)
   * [Linear algebra](LinAlg)
   * Eigenvalue calculation
+
+# Additional classes #
+
+There are some mathematical methods that are encapsulated into separate classes:
+
+  * [Principal component analysis](PCA)
+  * [Incremental principal component analysis](IPCA)
+  * [Independent component analysis](ICA)
+  * [Cononical Correlation Analysis](CCA)
+  * [Non-Negative Matrix factorization](NNF)
+  * [Non linear fit](NLF)
+  * [Random number generation](RAND)
