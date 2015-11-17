@@ -46,7 +46,7 @@ There are some mathematical methods that are encapsulated into separate classes:
   * [Principal component analysis](PCA)
   * [Incremental principal component analysis](IPCA)
   * [Independent component analysis](ICA)
-  * [Cononical Correlation Analysis](CCA)
+  * [Canonical Correlation Analysis](CCA)
   * [Non-Negative Matrix factorization](NNF)
   * [Non linear fit](NLF)
   * [Random number generation](RAND)
