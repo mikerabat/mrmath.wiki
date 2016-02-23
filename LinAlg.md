@@ -27,10 +27,16 @@ In addition the QR Algorithm has now been updated such that it's cache oblivious
 
 The base algorithm is:
 
-* Apply qr decomposition to one panel
-* Create diagonal update matrix T 
-* Apply the block reflector which allows us to use some optimized matrix multiplication routines.
-* Goto next block panel. 
+  * Apply qr decomposition to one panel
+  * Create diagonal update matrix T 
+  * Apply the block reflector which allows us to use some optimized matrix multiplication routines.
+  * Goto next block panel. 
+
+You can adjust the size of the panel and the QR decomposition block size with the variables 
+  * _QRBlcokSize_ = 24
+  * _QRMultBlockSize_ = 64
+
+defined in _BlockSizeSetup.pas_ .
 
 ## Cholesky Decompositoin ##
 
@@ -41,3 +47,5 @@ Cholesky decomposition has been updated to work on a panel basis instead of sing
 * Recursive
 
 The version used in the matrix class is the blocked one which utilizes the highly optimized matrix multiplication as well as the threaded matrix multiplication (in the thraded matrix object).
+
+The panel size can be ajdusted via the global variable _CholBlockSize_ (default = 24) in _BlockSizeSetup.pas_ .
