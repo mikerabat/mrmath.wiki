@@ -34,6 +34,21 @@ constructor Create(const Data : TDoubleDynArray; width, height : integer); overl
 
 Reserves memory such that the matrix width and height can be accessed and then copies the content of **data** to the resulting matrix. **Data** needs to be exactly as long as _width\*height_ and is interpreted row wise.
 
+```
+constructor CreateEye(aWidth : integer);
+```
+
+Constructs an empty width by width matrix with diagonal elements set to one.
+
+```
+TRandomAlgorithm = (raSystem, raMersenneTwister, raIntelRAND, raOS);
+
+constructor CreateRand(aWidth, aHeight : integer; method : TRandomAlgorithm; seed : LongInt); 
+constructor CreateRand(aWidth, aHeight : integer); overload; // uses system default random
+```
+
+Constructs randomly initialized matrices. The values are between 0 and one.
+
 ### Examples ###
 
 ```
@@ -156,6 +171,7 @@ There are basically three methods avail to assign data to a matrix:
 
   * Within the constructor
   * Using on of the assign operators
+  * Taking over data of another matrix class
   * Assign data column or row wise
 
 The constructor allows to initialize a matrix with the given data. This data is not owned by the matrix but rather copied.
@@ -168,6 +184,10 @@ procedure Assign(Value : IMatrix);
 procedure Assign(Value : TDoubleMatrix; OnlySubElements : boolean);     procedure Assign(Value : IMatrix; OnlySubElements : boolean); 
 procedure Assign(const Mtx : Array of double; W, H : integer);    procedure AssignSubMatrix(Value : TDoubleMatrix; X : integer = 0; Y : integer = 0); 
 procedure AssignSubMatrix(Value : IMatrix; X : integer = 0; Y : integer = 0); 
+procedure TakeOver(Value : TDoubleMatrix); overload;
+procedure TakeOver(Value : IMatrix);
+
+function Clone : TDoubleMatrix;
 ```
 
 These functions create a copy of the given operand. There are though a few special considerations regarding the parameters:
@@ -175,6 +195,10 @@ These functions create a copy of the given operand. There are though a few speci
   * AssignSubMatrix with the params x, y: x and y are meant here as column row offsets of the destination matrix meaning if your destination matrix is 5x5 and you assign the submatrix by `mt1.AssignSubMatrix(mt0, 2, 2)` your destination matrix memory from mt1[2,2] to mt1[4,4] is overwritten by mt0. Note that mt0 here needs to be a 2x2 matrix and the indices start with 0.
 
 Row and column wise operations are quite similar to the _AssignSubMatrix_ calls but affect only rows and columns of the destination matrix.
+
+_TakeOver_ takes ownership of the input matrix memory and all it's properties. This is usefull if you have a temporary matrix object and you would have to assign it to self thus avoiding one matrix copy call.
+
+_Clone_ createas a data copy of the current matrix.
 
 ```
 procedure SetRow(row : integer; const Values : Array of Double);
@@ -239,5 +263,23 @@ begin
      end;
 
      // now do whatever you want with the converted images e.g. PCA
+end;
+```
+
+```
+procedure TakeOverExample
+var dl : TDoubleMatrix;
+    m : TDoubleMatrix;
+begin
+     m := TDoubleMatrix.CreateRand(10, 10);
+     
+     // usefull example to take ownership instead of assign the matrix.
+     // (this is basically the implementation of MedianInPlace
+     dl := m.Median(True);
+     try
+        m.TakeOver(dl);
+     finally
+            dl.Free;
+     end;
 end;
 ```
