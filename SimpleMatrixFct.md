@@ -37,13 +37,30 @@ The base matrix multiplication algorithm is implemented as a recursive version o
 
 Note: One can switch the libs default behaviour by using the `InitMathFunctions` in `OptimizedFuncs.pas` to setup the multiplication mode as well as turning SSE optimizations completely off.
 
-One element is calculated as c[i, j] = sum\_n(a[n,j]**b[i,n])**
+Despite the standard multiplcation there also exists a number of often used 
+multiplication derivaties that implicitly transpose one of the matrices.
+
+One element is calculated as c[i, j] = sum\_n(a[n,j]*b[i,n])
 
 ```
+    // multT1: dest = mt1' * mt2     mt1' = mt1.transpose
+    procedure MultInPlaceT1(Value : TDoubleMatrix); overload;
+    function MultT1(Value : TDoubleMatrix) : TDoubleMatrix; overload;
+
+    // multT2: dest = mt1 * mt2'     mt2 = mt2.transpose
+    procedure MultInPlaceT2(Value : TDoubleMatrix); overload;
+    function MultT2(Value : TDoubleMatrix) : TDoubleMatrix; overload;
+    procedure AddInplace(Value : IMatrix); overload;
+    function Add(Value : IMatrix) : TDoubleMatrix; overload;
+    procedure SubInPlace(Value : IMatrix); overload;
+    function Sub(Value : IMatrix) : TDoubleMatrix; overload;
     procedure MultInPlace(Value : IMatrix); overload;
     function Mult(Value : IMatrix) : TDoubleMatrix; overload;
-    procedure MultInPlace(Value : TDoubleMatrix); overload;
-    function Mult(Value : TDoubleMatrix) : TDoubleMatrix; overload;
+    procedure MultInPlaceT1(Value : IMatrix); overload;
+    function MultT1(Value : IMatrix) : TDoubleMatrix; overload;
+    procedure MultInPlaceT2(Value : IMatrix); overload;
+    function MultT2(Value : IMatrix) : TDoubleMatrix; overload;
+    
 
     procedure TransposeInPlace;
     function Transpose : TDoubleMatrix;
@@ -116,7 +133,11 @@ begin
      m1 := TDoubleMatrix.Create; 
      m1.Assign(x, 3, 3);
      m2 := m1.Transpose;
-     mtx := fRefMatrix1.Mult(mtx1);
+     mtx := m2.Mult(m1);
+
+     // one can also use the transposition mult function
+     m2.Assign(m1);
+     mtx := m2.MultT1(m1);
 end;
 ```
 
