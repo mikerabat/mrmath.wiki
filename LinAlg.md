@@ -77,3 +77,36 @@ You can find the two versions in _LinAlgSVD.pas_:
 
 The panel size can be ajdusted via the global variable _SVDBlockSize_ (default = 24) in _BlockSizeSetup.pas_ and
 _QRBlockSize_ (default = 24) as well as _QRMultBlockSize_ (default = 64).
+
+
+### Example ###
+
+Simple usage of the SVD and test if the identity 'X = U * S * VT' holds.
+```
+procedure TestSVD;
+const cA : Array[0..11] of double = (1, 2, 3, 4, 5, 4, 3, 1, 1, 2, 1, 2);
+var a : TDoubleMatrix;
+    u, w, v : TDoubleMatrix;
+begin
+     a := TDoubleMatrix.Create(4, 3);
+     a.Assign(cA, 4, 3);
+
+     a.SVD(u, v, w, False);
+
+     Assert((u.Width = 3) and (u.Height = 3), 'Error U has the wrong dimension');
+     Assert((w.Width = 3) and (w.Height = 3), 'Error W has the wrong dimension');
+     Assert((v.Width = 4) and (v.Height = 3), 'Error V has the wrong dimension');
+
+     // check if U*W*V' = A
+     w.MultInPlace(v);
+     u.MultInPlace(w);
+
+     Assert( CheckMtx(a.SubMatrix, u.SubMatrix), 'Error U*W*V'' is not A');
+
+     a.Free;
+     U.Free;
+     V.Free;
+     w.Free;
+end;
+
+```
