@@ -3,10 +3,16 @@
 Most of the linear algebra functionality are a direct conversion from the numerical recipies in C book (second edition) - so their basics are quite simple and can be looked up there. The routines translated from there
 are:
 
-  * Singular Value decomposition
+  * Singular Value decomposition (only as a reference implementation in LinAlgSVD.pas)
+  * QR (only a reference implementation in LinAlgQR.pas)
+  * Cholesky (only a reference implementation in LinAlgCholesky.pas)
+  * LU (only a reference implementation LinAlgLU.pas)
   * Gauss Jordan elimination (though not exposed in the matrix class)
 
-Since these original algorithms are not cache oblivious the performance may not be as good as in the simple matrix operations.
+Since these original algorithms are not cache oblivious the performance may not be as good as in the other matrix operations.
+
+Note that the Gauss Jordan elimination is the only routine from NR left in the matrix class. All others have been
+superseeded by the faster cache oblivous and panel based algorithms.
 
 ## LU Decomposition ##
 
