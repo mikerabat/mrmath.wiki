@@ -49,3 +49,25 @@ Cholesky decomposition has been updated to work on a panel basis instead of sing
 The version used in the matrix class is the blocked one which utilizes the highly optimized matrix multiplication as well as the threaded matrix multiplication (in the thraded matrix object).
 
 The panel size can be ajdusted via the global variable _CholBlockSize_ (default = 24) in _BlockSizeSetup.pas_ .
+
+## Singular Value Decompositoin ##
+
+A new version of the simple SVD that has been implemented in the library is now based on a faster bidiagonal reduction and singular value search so one can make use of the highly optimized matrix multiplication routines. In case the matrix is way larger in one dimension a QR decomposition is carried out in the first place. The output are
+the left and right singular vectors U and V whereas V is transposded in the new implementation
+So the output is:
+
+* U S V   in the single lined algorithm
+* U S V'  in the new algorithm
+
+The version used in the matrix class is the new algorithm and be aware that it now returns the transposed right
+singular vectors. In case you want to use the multithreaded version which essentially implements the threaded
+QR decomposition, threaded matrix multiplication and threaded matrix rotations, you need to used the threaded
+matrix object 'TThreadedMatrix' in _ThreadedMatrix.pas_.
+
+You can find the two versions in _LinAlgSVD.pas_:
+ 
+* MatrixSVDInPlace: is the single line SVD,
+* MatrixSVDInPlace2: is the block based SVD and returns the transposed right singular vectors in V
+
+The panel size can be ajdusted via the global variable _SVDBlockSize_ (default = 24) in _BlockSizeSetup.pas_ and
+_QRBlockSize_ (default = 24) as well as _QRMultBlockSize_ (default = 64).
