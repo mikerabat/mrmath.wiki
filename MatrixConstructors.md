@@ -29,10 +29,12 @@ This constructor initializes the internal datastructures with the given paramete
 Note that this constructor takes ownership of the memory given with **data** and will release it when the object is destroyed! Use one of the **Assign** methods to move the data instead.
 
 ```
-constructor Create(const Data : TDoubleDynArray; width, height : integer); overload;
+    constructor CreateDyn(const Data : TDoubleDynArray; aWidth, aHeight : integer); overload;
+    constructor CreateDyn(const Data : TDoubleDynArray; fromDataIdx : integer; aWidth, aHeight : integer); overload;
 ```
 
 Reserves memory such that the matrix width and height can be accessed and then copies the content of **data** to the resulting matrix. **Data** needs to be exactly as long as _width\*height_ and is interpreted row wise.
+The second parameter `fromDataIdx` allows you to use only a submatrix from the input data.
 
 ```
 constructor CreateEye(aWidth : integer);
@@ -48,6 +50,12 @@ constructor CreateRand(aWidth, aHeight : integer); overload; // uses system defa
 ```
 
 Constructs randomly initialized matrices. The values are between 0 and one.
+
+```
+    constructor CreateLinSpace(aVecLen : integer; const StartVal : double; const EndVal : double);
+```
+
+Creates an evenly spaced vector (width=1, height=aVecLen) with evenly spaced values. 
 
 ### Examples ###
 
