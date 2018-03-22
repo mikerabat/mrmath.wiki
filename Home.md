@@ -1,4 +1,4 @@
-The library contains of set of assembler hand optimized low level matrix functions for both x68 and x64 platforms.
+The library contains of set of assembler hand optimized low level matrix functions for both x86 and x64 platforms.
 Beside the low level matrix functions there are also numerous high level ones like LU decomposition, singular value decomposition, matrix inversion, pseudo inversion and many more.
 All functions are written in plain Delphi/assembler and do not need any third party components/dlls!
 
@@ -19,7 +19,7 @@ An aim of this library was to provide highly optimized assembler versions in bot
 
 The library itself is split into four parts: the first one consists of a set of pure Pascal procedural functions, a set of procedural highly optimized assembler functions in x86 and x64 versions and a matrix class tying the procedural functions together for easy matrix manipulation. In addition the single threaded matrix is extended by a threaded version, a platform dependent threadpool and a set of threaded matrix procedures. 
 
-# [Installation](Installation) #
+# [Installation description click here](Installation) #
 
 # Memory layout #
 
