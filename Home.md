@@ -19,9 +19,7 @@ An aim of this library was to provide highly optimized assembler versions in bot
 
 The library itself is split into four parts: the first one consists of a set of pure Pascal procedural functions, a set of procedural highly optimized assembler functions in x86 and x64 versions and a matrix class tying the procedural functions together for easy matrix manipulation. In addition the single threaded matrix is extended by a threaded version, a platform dependent threadpool and a set of threaded matrix procedures. 
 
-# Installation #
-
-To install the library download the library and add the base directory as well as the mac and win directory to the library path open and compile the _marMath.dpk_ file so the package gets installed. From now on you should be able to add the matrix functions to your project.
+# [Installation](Installation) #
 
 # Memory layout #
 
