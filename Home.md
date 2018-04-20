@@ -34,6 +34,7 @@ The matrix class provides an interface for base matrix manipulation and matrix m
 
   * [Construction of objects and assigning data - memory management](MatrixConstructors)
   * [Loading and storing data from and to a stream/file](Persistence)
+  * [Manipulating data](ElementManipulation)
   * [Simple matrix manipulation function](SimpleMatrixFct)
   * [Linear algebra](LinAlg)
   * Eigenvalue calculation
