@@ -35,7 +35,8 @@ The matrix class provides an interface for base matrix manipulation and matrix m
   * [Construction of objects and assigning data - memory management](MatrixConstructors)
   * [Loading and storing data from and to a stream/file](Persistence)
   * [Manipulating data](ElementManipulation)
-  * [Simple matrix manipulation function](SimpleMatrixFct)
+  * [Simple matrix manipulation functions](SimpleMatrixFct)
+  * [Higher matrix manipulation functions](HigherMatrixFct)
   * [Linear algebra](LinAlg)
   * Eigenvalue calculation
 
@@ -53,3 +54,10 @@ There are some mathematical methods that are encapsulated into separate classes:
   * [Dynamic Time Warp](DYNWARP)
   * [Robust B Splines](RSPLINES)
   * [Random number generation](RAND)
+
+# Lessons learned #
+
+During development there have been a few things that I stumbled over:
+
+   * [AVX and FMA are not native to Delphi]{AVXASM}
+   * [FPC calling issues]{FPCCalling}
