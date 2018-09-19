@@ -60,4 +60,3 @@ There are some mathematical methods that are encapsulated into separate classes:
 During development there have been a few things that I stumbled over:
 
    * [AVX and FMA are not native to Delphi](AVXASM)
-   * [FPC calling issues](FPCCalling)
