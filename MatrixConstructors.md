@@ -196,6 +196,9 @@ procedure TakeOver(Value : TDoubleMatrix); overload;
 procedure TakeOver(Value : IMatrix);
 
 function Clone : TDoubleMatrix;
+function AsVector(RowMajor : boolean = False ) : TDoubleMatrix;
+function Reshape(newWidth, newHeight : integer; RowMajor : Boolean = False ) : TDoubleMatrix;
+procedure ReshapeInPlace(newWidth, newHeight : integer; RowMajor : boolean = False);
 ```
 
 These functions create a copy of the given operand. There are though a few special considerations regarding the parameters:
@@ -207,6 +210,11 @@ Row and column wise operations are quite similar to the _AssignSubMatrix_ calls 
 _TakeOver_ takes ownership of the input matrix memory and all it's properties. This is usefull if you have a temporary matrix object and you would have to assign it to self thus avoiding one matrix copy call.
 
 _Clone_ createas a data copy of the current matrix.
+
+_AsVector_ is a reducted version of _Reshape_ resulting in a vecotr (matrix with width = oldWidth*oldHeight, height = 1).
+The reshape function can reshape the old matrix to new width and height only if the covered area is the same. RowMajor 
+alows to steere in which direction the new matrix is built from the old one either follow the columns or the rows for the
+new data. 
 
 ```
 procedure SetRow(row : integer; const Values : Array of Double);
