@@ -54,6 +54,7 @@ There are some mathematical methods that are encapsulated into separate classes:
   * [Dynamic Time Warp](DYNWARP)
   * [Robust B Splines](RSPLINES)
   * [Random number generation](RAND)
+  * [Statistic functions](STATISTICS)
 
 # Lessons learned #
 
