@@ -106,7 +106,7 @@ Note that the order of the input data is destroyed since the above functions sor
 The library also contains a class that captures the handling of matrix objects and the statistics functions. Many functions are class functions but also many implementations allow to precalculate for one dataset and then compare this dataset against many others. It also allows to calculate different pdf 
 functions (normal, weibull, exponention and many more...)
 
-'''
+```
    // ######################################################
    // #### Class implementation of various statistic functions
    type
@@ -217,7 +217,7 @@ functions (normal, weibull, exponention and many more...)
        class function ExpPDF( x : TDoubleMatrix; lambda : double ) : TDoubleMatrix;
        class function BinomPDF( x : TDoubleMatrix; n, p : integer ) : TDoubleMatrix;
      end;
-'''
+```
 
 # Examples #
 
@@ -225,7 +225,7 @@ functions (normal, weibull, exponention and many more...)
 
 Create a few distributions and calculate the StudentTValue:
 
-'''
+```
    procedure TTestStatFunc.TestStudentT1;
    var rnd : TRandomGenerator;
        dat1 : Array[0..5] of TDoubleDynArray;
@@ -267,12 +267,12 @@ Create a few distributions and calculate the StudentTValue:
              end;
         end;
    end;
-'''
+```
 
 
 Kolmogorov-Smirnov Test with a function:
 
-'''
+```
    function UniformPDF(x : double) : double;
    begin
         Result := x;  // just a linear relationship between 0 and 1
@@ -303,5 +303,5 @@ Kolmogorov-Smirnov Test with a function:
         Status(Format('Kolmogoriv result on uniform distributions: %.4f   ,    %.3f', [d, prob]));
         Check(SameValue( prob, cPVal, 1e-3 ), 'Error uniform distribution p value wrong' );
    end;
-'''
+```
 
