@@ -8,7 +8,9 @@ You can for sure also make a donation to the project if you think it is usefull 
 
 You can also donate using Bitcoins to the following address:
 
-1GGjFqZyfeMFfGnotJn1rw2R6GpAUJzMkz
+39oC5eig6PcF95P8yYxJkPo4uFVumuZM56
+
+![Bitcoin address](http://www.mrsoft.org/home/bcaddr.svg)
 
 
 # Introduction #
@@ -55,6 +57,8 @@ There are some mathematical methods that are encapsulated into separate classes:
   * [Robust B Splines](RSPLINES)
   * [Random number generation](RAND)
   * [Statistic functions](STATISTICS)
+  * [Correlation](CORR)
+  * [Distance calculations](DISTANCE)
 
 # Lessons learned #
 
