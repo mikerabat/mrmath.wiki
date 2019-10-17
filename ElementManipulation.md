@@ -153,7 +153,7 @@ Initialize matrix with a different value:
    end;
 ```
 
-## Reshaping, Resizsing and appending a matrix ##
+## Reshaping, Resizing and appending a matrix ##
 
 The library supports to resize, append and reshape a matrix with the following methods:
 
