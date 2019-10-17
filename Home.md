@@ -47,6 +47,7 @@ The matrix class provides an interface for base matrix manipulation and matrix m
 There are some mathematical methods that are encapsulated into separate classes:
 
   * [Principal component analysis and Incremental PCA](PCA)
+  * [Kernel Principal component analysis](KPCA)
   * [Independent component analysis](ICA)
   * [Canonical Correlation Analysis](CCA)
   * [Non-Negative Matrix factorization](NNF)
@@ -59,6 +60,7 @@ There are some mathematical methods that are encapsulated into separate classes:
   * [Statistic functions](STATISTICS)
   * [Correlation](CORR)
   * [Distance calculations](DISTANCE)
+  * [t-Distributed Stochastic Neighbor Embedding](TSNE)
 
 # Lessons learned #
 
