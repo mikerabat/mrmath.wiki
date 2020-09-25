@@ -61,6 +61,7 @@ There are some mathematical methods that are encapsulated into separate classes:
   * [Correlation](CORR)
   * [Distance calculations](DISTANCE)
   * [t-Distributed Stochastic Neighbor Embedding](TSNE)
+  * [Singular Spectrum Analysis](SSA)
 
 # Lessons learned #
 
