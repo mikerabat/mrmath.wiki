@@ -98,7 +98,8 @@ sub matrix on the matrix:
    procedure SetColumn(col : integer; Values : TDoubleMatrix; ValCols : integer = 0); overload;
    procedure SetColumn(col : integer; Values : IMatrix; ValCols : integer = 0); overload;
 
-   procedure SetValue(const initVal : double);
+   procedure SetValue(const initVal : double); overload;
+   procedure SetValue(const initVal : double; x, y, aWidth, aHeight : TASMNativeInt); overload;  
    
    procedure AssignSubMatrix(Value : TDoubleMatrix; X : integer = 0; Y : integer = 0); overload;
    procedure AssignSubMatrix(Value : IMatrix; X : integer = 0; Y : integer = 0); overload;
@@ -217,5 +218,74 @@ Testcase for append:
 
 
         x.Free;  
+   end;
+```
+
+## Extracting selected rows and columns ##
+
+In lending the idea of the matlab selectors one can now use the following functions to extract selected rows, columns or even items from 
+a matrix:
+
+```
+   function SubColMtx( colIdx : TIntegerDynArray ) : TDoubleMatrix; overload;
+   function SubRowMtx( rowIdx : TIntegerDynArray ) : TDoubleMatrix; overload;
+   function SubMtx( colIdx : TIntegerDynArray; rowIdx : TIntegerDynArray ) : TDoubleMatrix; overload;
+   function SubColMtx( fromIdx, toIdx : integer ) : TDoubleMatrix; overload;
+   function SubRowMtx( fromIdx, toIdx : integer ) : TDoubleMatrix; overload;
+   function SubMtx( fromColIdx, ToColIdx, fromRowIdx, ToRowIdx : integer ) : TDoubleMatrix; overload;
+```
+
+In effect all functions boil down to _SubMtx_ . One can there use a column and row vector indices array to select certain values in a new resulting matrix.
+
+
+### Examples ###
+
+Invert columns:
+
+```
+   procedure Invertcolumn;
+   var mtx, mtx1 : TDoubleMatrix;
+       x, y : integer;
+       rows, cols : TIntegerDynArray;
+   begin
+        mtx := TDoubleMatrix.CreateRand(20, 20);
+
+        // invert the columns
+        mtx1 := mtx.SubColMtx(19, 0);
+
+        for x := 0 to mtx.Width - 1 do
+        begin
+             for y := 0 to mtx.Height - 1 do
+                 Check( mtx[19 - x, y] = mtx1[x, y], 'Bad selection');
+        end;
+
+        mtx1.Free;
+        mtx.Free;
+   end;
+```
+
+Select subsections from the matrix
+
+```
+   procedure TestSelect;
+   var mtx, mtx1 : TDoubleMatrix;
+       x, y : integer;
+       rows, cols : TIntegerDynArray;
+   begin
+        mtx := TDoubleMatrix.CreateRand(20, 20);
+        // sub selection
+        rows := Arr([0, 2, 4, 5, 6, 7, 14, 19]);
+        cols :=Arr([0, 1, 3, 4, 5, 6, 7, 12, 18]);
+     
+        mtx1 := mtx.SubMtx(cols, rows);
+
+        for x := 0 to Length(cols) - 1 do
+        begin
+             for y := 0 to Length(rows) - 1 do
+                 Check( mtx1[x, y] = mtx[ cols[x], rows[y] ], 'Bad selection');
+        end;
+
+        mtx1.Free;
+        mtx.Free;
    end;
 ```
