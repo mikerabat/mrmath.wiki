@@ -6,13 +6,6 @@ You can for sure also make a donation to the project if you think it is usefull 
 
 [![](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZSLHV2Z36C9K6)
 
-You can also donate using Bitcoins to the following address:
-
-39oC5eig6PcF95P8yYxJkPo4uFVumuZM56
-
-![Bitcoin address](http://www.mrsoft.org/home/bcaddr.svg)
-
-
 # Introduction #
 
 The _mrmath_ library contains a set of functions for matrix manipulation. It contains a hughe set for standard matrix handling - like adding or multiplying two matrices as well as function to apply a transformation function on each matrix element. In addition the library contains quite a set of standard linear algebra functions like the QR decomposition or Singular Value Decomposition.
