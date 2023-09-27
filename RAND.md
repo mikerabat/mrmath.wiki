@@ -8,6 +8,7 @@ This class features follwing algorithms:
   * An implementation of the Mersenne Twister algorithm (with improved initialization). There is also a special function available to initialize that generator with an array of keys.
   * Utilization of the Intel RDRAND instruction. CAUTION: the implementation is not yet tested and taken from Stackoverflow sources. 
   * Operating system provided random numbers: This swich utilizes the **CryptGenRandom** API from Microsoft to generate a set of random numbers. The class uses standard initialization values. There also exists an experimental (untested) OS dependent version for OSX that reads a file stream from _/dev/random_. Note that this function has not yet been tested so please handle with care.
+  * A random number generator based on the ChaCha (Salsa20 cipher) encryption algorithm. This algorithim is superfast since it utilises an AVX enhanced calculation.
 
 The library also offers some functions to create different distributed random numbers:
   * Gaussian distribution
