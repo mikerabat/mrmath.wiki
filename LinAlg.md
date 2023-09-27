@@ -78,7 +78,6 @@ You can find the two versions in _LinAlgSVD.pas_:
 The panel size can be ajdusted via the global variable _SVDBlockSize_ (default = 24) in _BlockSizeSetup.pas_ and
 _QRBlockSize_ (default = 24) as well as _QRMultBlockSize_ (default = 64).
 
-
 ### Example ###
 
 Simple usage of the SVD and test if the identity 'X = U * S * VT' holds.
@@ -109,4 +108,58 @@ begin
      w.Free;
 end;
 
+```
+
+
+## Hess decomposition ##
+
+A new version of the hess decomposition is now available. This library calculates the upper hess matrix, an upper 
+triangular matrix plus the first subdiagonal.
+
+You can find two version in _Eigensystems.pas_:
+
+* MatrixHessenberg2InPlace: This function calculates the upper Hessenberg matrix from an n by n matrix and replaces the original input.
+The algrithm utilizes a block wise approach.
+* ThrMtxHessenberg2InPlace: A threaded version of the above function. Basically the long running elements (block multiplications) are replaced
+by threaded versions.
+
+The unit also contains the full version of the Hessenberg transformation in the form of
+'Q*H*Q' = A'
+
+The block size can be changed in the global variable _HessBlockSize_ (in _BlockSizeSetup.pas_) - in case the full transformation is 
+requested the block size for the matrix Q can be set in _QRBlockSize_. The defaults are 32 for both variables.
+
+### Example ###
+
+```
+procedure TestHess;
+const cA : Array[0..24] of double = (3, 1, 1, 2, -2, -1, 5, -1, 8, 0, 1, -1, 1, 4, 3, 2.2, 1, 0, -1, -1, 6, -6, -2, -2, 4);
+      cHess : Array[0..24] of double = (3.00000,  -1.16115,   0.01819,   0.46244,  -2.90474,
+                                        6.54523,   3.23436,   1.99892,   2.70807,   6.29351,
+                                        0,   -5.19787,  -2.68521,   0.34935,   4.62237,
+                                        0,   0,  -1.96271,   2.80563,   3.66568,
+                                        0,   0,   0,   2.41975,   5.64523 );
+      cQ : Array[0..24] of double = ( 1.00000,   0.00000,   0.00000,   0.00000,   0.00000,
+                                      0.00000,  -0.15278,  -0.43603,  -0.78587,  -0.41103,
+                                      0.00000,   0.15278,  -0.75146,   0.55545,  -0.32161,
+                                      0.00000,   0.33612,   0.47957,   0.08991,  -0.80557,
+                                      0.00000,   0.91670,  -0.12327,  -0.25652,   0.28047 );
+var a, h1, h2, q : TDoubleMatrix;
+begin
+     a := TDoubleMatrix.Create(cA, 5, 5);
+     try
+        a.Hess( h1 );
+        a.HessFull(q, h2);
+
+        Check( CheckMtx(h1.SubMatrix, h2.SubMatrix), 'Full and single hess decomp is not the same');
+
+        Check( CheckMtx( cHess, h1.SubMatrix ), 'Failed to calculate hess decomp');
+        Check( CheckMtx( cQ, q.SubMatrix ), 'Failed to calculate hess decomp');
+     finally
+            a.Free;
+            q.Free;
+            h1.Free;
+            h2.Free;
+     end;
+end;
 ```
