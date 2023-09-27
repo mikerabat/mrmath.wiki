@@ -21,9 +21,16 @@ dimension is the same as the input matrix.
 Calculation of the Median value of either the row or column. The threaded version 
 utilizes threads for each column/row.
 
+There is also a "rolling" Median implemented that does a median filtered version of the matrix (row or column wise) with
+a given order. The resulting matrix has the same size as the input matrix. The element i,j in the resulting matrix is
+the median(i - order:i, j). 
+
 ```
    function Median(RowWise : boolean) : TDoubleMatrix; virtual;
    procedure MedianInPlace(RowWise : boolean);
+
+   function RollMedian(RowWise : boolean; order : integer) : TDoubleMatrix;
+   procedure RollMedianInPlace(RowWise : boolean; order : integer); virtual;
 ```
 
 The resulting matrix is either (width x height) 1xheight for RowWise=False; width x 1 for RowWise=True
