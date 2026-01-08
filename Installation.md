@@ -2,12 +2,12 @@
 
 ## Installing the packages ##
 
-To install the packages perform the following steps:
+To install the library in Delphi perform the following steps:
 
-* Add the **mrMath**, **mrMath\win**, **mrMath\mac** directories to the library path.
-* Open the file: **mrMath.dpk** in the Delphi IDE.
+* Add the **mrMath** directory to the library path.
+* Open the file: **mrmath\Packages\Delphi\mrMath.dpk** in the Delphi IDE.
 * Compile
-* If you want to have the IDE Plugin installed open the file: **mrMath\DelphiIDEPlugin\mrMathIDE.dpk** 
+* If you want to have the IDE Plugin installed open the file: **mrmath\Packages\Delphi\mrMathIDE.dpk** 
 * Compile and install the package.
 
 Please note that there is only one package file for all Delphi versions since the difference is very
@@ -21,6 +21,15 @@ I added the complete range of his new optional compiler switches:
 **-x-orc -x-fvs -x-ff -x-fpr**
 
 -> Done.
+
+For versioning reasons I tried to add automatic libsuffixes reflecting the Delphi version into the package. That may sometimes fail since the
+_AUTO_ libsuffix condition is not working in some Delphi versions. Please remove then the already created _dproj_ file and remove the 
+line containing {$LIBSUFFIX AUTO} - use your own static suffix then.
+
+In case there is a compile problem on ARM targets try to compile the sources
+with MRMATH_NOASM defined in the global project settings. The assembler files are still compiled but the the content is then 
+removed by that define.
+
 
 ## Checking the Test Project ##
 
