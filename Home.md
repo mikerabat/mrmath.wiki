@@ -28,12 +28,13 @@ To be more flexible in the calculations and to exihibit the advantages of proper
 The matrix class provides an interface for base matrix manipulation and matrix memory management. It is basically a wrapper around the standard procedural functions and cares about the nasty details regarding memory management, data access and data initialization.
 
   * [Construction of objects and assigning data - memory management](MatrixConstructors)
+  * [Global Variables](GlobalVar)
   * [Loading and storing data from and to a stream/file](Persistence)
   * [Manipulating data](ElementManipulation)
   * [Simple matrix manipulation functions](SimpleMatrixFct)
   * [Higher matrix manipulation functions](HigherMatrixFct)
   * [Linear algebra](LinAlg)
-  * Eigenvalue calculation
+  * [Eigenvalue calculation](EigenvalueCalc)
 
 # Additional classes #
 
@@ -48,7 +49,7 @@ There are some mathematical methods that are encapsulated into separate classes:
   * [Non linear fit](NLF)
   * [Expectation Maximization](EM)
   * [Dynamic Time Warp](DYNWARP)
-  * [Robust B Splines](RSPLINES)
+  * [Robust B Splines](RBSPLINES)
   * [Random number generation](RAND)
   * [Statistic functions](STATISTICS)
   * [Correlation](CORR)
