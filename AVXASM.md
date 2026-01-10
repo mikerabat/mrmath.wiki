@@ -17,6 +17,9 @@ So... the steps to develop AVX/FMA opcodes in the Delphi world were:
    * Disassemble the object files
    * For each AVX/FMA opcode I needed to automatically find the equivalent "db" statement so I was able to use it in Delphi
 
+Note: The latest Delphi versions (I think from 11.0 on) the Delphi compiler supports AVX as well - nevertheless the support for
+older Delphi versions need the db statements mandatory.
+
 ## Porting the library to FPC ##
 
 There are a few differences regarding the FPC and the Delphi compiler - generally the Delphi
