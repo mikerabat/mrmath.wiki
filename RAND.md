@@ -34,7 +34,7 @@ The base random generator can be found in _RandomEng.pas_. The OS dependent gene
 ```
 
 // calculate 1000 random numbers
-procedure TestMersenneTWister;
+procedure TestBaseRandomGenerator;
 var gen : TRandomGenerator;
     start, stop : Int64;
     cnt : integer;
