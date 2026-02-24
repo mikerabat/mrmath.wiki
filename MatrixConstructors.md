@@ -1,8 +1,19 @@
 # Matrix class #
 
+## Matrix classes ##
+
+There is a generic matrix class/interfaces defined in the project. These definitions allow most operations
+(except e.g. some decompositions) to be performed on arbitrary matrix types. E.g. mixing complex and
+real valued matrices. 
+ 
+For this the library supports a generic _IMatrix_ interface as well as specialized _IDoubleMatrix_ and _ICplxMatrix_ interfaces.
+The base matrix interface supports a "_cast_" operator method that allows to switch between the types. Note that the 
+cast operator switches the underlying class (e.g. from TDoubleMatrix to TCplxMatrix) type too. The method is also not
+thread safe and may only be used when generic IMatrix interfaces are referenced in the code. 
+
 ## Construction of objects ##
 
-To construct a matrix obj there are 4 different constructors available:
+To construct a matrix obj there are a few different constructors available:
 
 ```
 constructor Create; 
